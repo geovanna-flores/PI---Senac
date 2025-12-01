@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir Médico</title>
+    <link rel="stylesheet" href="/api/src/main/java/med/voll/api/css/Excluir.css">
+</head>
+<body>
+    <header>
+        <h1>Exclusão de Cadastro</h1>
+    </header>
+    <main class="confirm-container">
+        <h2>Tem certeza que deseja inativar este Médico?</h2>
+        
+        <p>A exclusão será inteligente, ou seja, o registro será marcado como 'inativo' e não será removido do banco de dados.</p>
+        
+        <form id="formExcluirMedico">
+            <label for="medicoId">ID do Médico a ser inativado:</label>
+            <input type="number" id="medicoId" name="medicoId" required>
+            
+            <button type="button" class="btn-acao btn-inativar" onclick="confirmInativacao('médico')">Confirmar Inativação</button>
+        </form>
+        
+        <a href="index.html" class="btn-voltar">Cancelar e Voltar</a>
+    </main>
+    <script src="js/Excluir.js"></script>
+</body>
+</html>

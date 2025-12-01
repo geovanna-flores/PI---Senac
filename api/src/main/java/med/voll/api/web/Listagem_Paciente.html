@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Listagem de Médicos</title>
+    <link rel="stylesheet" href="/api/src/main/java/med/voll/api/css/Listagem.css">
+</head>
+<body>
+    <header>
+            <h1>Pacientes Cadastrados</h1>
+            <a href="index.html" class="btn-home">Voltar ao Menu</a>
+        </header>
+        <main>
+            <h2>Consulta de Pacientes Ativos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>CPF</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaPacientes">
+                    <tr>
+                        <td>Maria de Souza</td>
+                        <td>maria@email.com</td>
+                        <td>123.456.789-00</td>
+                        <td>
+                            <a href="Atualizar_Paciente.html?id=1" class="btn-acao btn-editar">Editar</a>
+                            <button class="btn-acao btn-inativar" onclick="alert('Inativar ID 1')">Inativar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+</body>

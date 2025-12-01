@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Listagem de Médicos</title>
+    <link rel="stylesheet" href="/api/src/main/java/med/voll/api/css/Listagem.css">
+</head>
+<body>
+    <header>
+        <h1>Médicos Cadastrados</h1>
+        <a href="index.html" class="btn-home">Voltar ao Menu</a>
+    </header>
+    <main>
+        <h2>Consulta de Médicos Ativos</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>E-mail</th>
+                    <th>CRM</th>
+                    <th>Especialidade</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="listaMedicos">
+                <tr>
+                    <td>Dr. João da Silva</td>
+                    <td>joao@voll.med</td>
+                    <td>123456</td>
+                    <td>CARDIOLOGIA</td>
+                    <td>
+                        <a href="Atualizar_Medico.html?id=1" class="btn-acao btn-editar">Editar</a>
+                        <button class="btn-acao btn-inativar" onclick="alert('Inativar ID 1')">Inativar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

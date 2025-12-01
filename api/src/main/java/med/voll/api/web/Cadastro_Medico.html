@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Médico | Voll Med</title>
+    <link rel="stylesheet" href="/api/src/main/java/med/voll/api/css/Cadastro_Medico.css">
+</head>
+<body>
+    <header>
+        <h1>Voll Med - Cadastro de Médico</h1>
+    </header>
+    
+    <main>
+        <h2>Preencha os dados do novo médico:</h2>
+        <form id="formCadastroMedico">
+            
+            <fieldset>
+                <legend>Dados Pessoais e Profissionais</legend>
+                
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required> <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required> <label for="telefone">Telefone:</label>
+                <input type="tel" id="telefone" name="telefone" required> <label for="crm">CRM:</label>
+                <input type="text" id="crm" name="crm" pattern="\d{4,6}" title="CRM deve ter entre 4 e 6 dígitos" required> <label for="especialidade">Especialidade:</label>
+                <select id="especialidade" name="especialidade" required> <option value="">-- Selecione a Especialidade --</option>
+                    <option value="ORTOPEDIA">Ortopedia</option>
+                    <option value="CARDIOLOGIA">Cardiologia</option>
+                    <option value="GINECOLOGIA">Ginecologia</option>
+                    <option value="DERMATOLOGIA">Dermatologia</option>
+                </select>
+            </fieldset>
+            
+            <fieldset>
+                <legend>Endereço Completo</legend>
+                
+                <label for="cep">CEP (8 dígitos):</label>
+                <input type="text" id="cep" name="cep" maxlength="8" required> <label for="logradouro">Logradouro:</label>
+                <input type="text" id="logradouro" name="logradouro" required> <label for="bairro">Bairro:</label>
+                <input type="text" id="bairro" name="bairro" required> <label for="cidade">Cidade:</label>
+                <input type="text" id="cidade" name="cidade" required> <label for="uf">UF (2 letras):</label>
+                <input type="text" id="uf" name="uf" maxlength="2" required> <label for="numero">Número:</label>
+                <input type="text" id="numero" name="numero"> <label for="complemento">Complemento:</label>
+                <input type="text" id="complemento" name="complemento"> </fieldset>
+
+            <button type="submit">Cadastrar Médico</button>
+            <a href="index.html" class="btn-voltar">Voltar ao Menu Principal</a>
+            <p id="feedback" class="feedback-message"></p>
+        </form>
+    </main>
+    
+    <script src="/api/src/main/java/med/voll/api/js/Validacoes_Medico.js"></script>
+</body>
+</html>

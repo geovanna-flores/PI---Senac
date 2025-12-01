@@ -1,0 +1,122 @@
+/* Estilo geral, similar ao Cadastro, mas com foco na atualização */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cor de destaque para o cabeçalho (diferente do verde do Cadastro) */
+header {
+    background-color: #ffc107; /* Amarelo/Laranja para Ações de Edição */
+    color: #333; /* Texto escuro */
+    width: 100%;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+main {
+    width: 90%;
+    max-width: 800px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: #ffc107;
+    border-bottom: 2px solid #ffc107;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* Estilo do Formulário */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+legend {
+    font-weight: bold;
+    color: #007bff;
+    padding: 0 10px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* ------------------------------------------- */
+/* ESTILO ESSENCIAL PARA A PÁGINA DE ATUALIZAÇÃO */
+/* ------------------------------------------- */
+input[disabled] {
+    background-color: #e9ecef; /* Fundo cinza claro */
+    color: #6c757d; /* Texto cinza escuro */
+    cursor: not-allowed;
+    border: 1px dashed #adb5bd; /* Borda tracejada para indicar que é fixo */
+    font-style: italic;
+}
+/* ------------------------------------------- */
+
+button[type="submit"] {
+    background-color: #ffc107;
+    color: #333;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+/* Estilo para o Botão de Voltar/Cancelar */
+.btn-voltar {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    margin-top: 15px;
+    background-color: #6c757d; /* Cinza para Ação Secundária */
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-voltar:hover {
+    background-color: #5a6268;
+}
+
+button[type="submit"]:hover {
+    background-color: #e0a800;
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Listagem de Médicos</title>
+    <link rel="stylesheet" href="/api/src/main/java/med/voll/api/css/Atualizar.css">
+</head>
+<body>
+    <main>
+        <h2>Atualizar Dados do Médico</h2>
+        <form id="formAtualizarMedico">
+            
+            <input type="hidden" id="id" name="id" value="123"> <fieldset>
+                <legend>Dados Não Alteráveis</legend>
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" value="medico@voll.med" disabled>
+                
+                <label for="crm">CRM:</label>
+                <input type="text" id="crm" name="crm" value="123456" disabled>
+                
+                <label for="especialidade">Especialidade:</label>
+                <input type="text" id="especialidade" name="especialidade" value="CARDIOLOGIA" disabled>
+            </fieldset>
+
+            <fieldset>
+                <legend>Informações para Atualizar</legend>
+                
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" value="Nome Antigo">
+                
+                <label for="telefone">Telefone:</label>
+                <input type="tel" id="telefone" name="telefone" value="999999999">
+                
+                </fieldset>
+
+            <button type="submit" class="btn-atualizar">Salvar Alterações</button>
+            <a href="index.html" class="btn-voltar">Cancelar Edição</a>
+        </form>
+    </main>
+</body>

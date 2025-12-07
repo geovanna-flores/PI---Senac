@@ -1,9 +1,12 @@
 package med.voll.api.controller;
 
+import java.util.Optional; // Importe este
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity; // Importe este
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,6 +26,7 @@ import med.voll.api.paciente.PacienteRepository;
 
 @RestController
 @RequestMapping("/pacientes")
+@CrossOrigin(origins = "*")
 public class PacienteController {
     
     @Autowired
@@ -39,12 +43,22 @@ public class PacienteController {
         return repository.findAllByAtivoTrue(paginacao).map(DadosListagemPaciente::new);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<Paciente> detalhar(@PathVariable Long id) {
+        Optional<Paciente> pacienteOptional = repository.findById(id); 
+
+        if (pacienteOptional.isPresent()) {
+            return ResponseEntity.ok(pacienteOptional.get()); 
+        } else {
+            return ResponseEntity.notFound().build(); 
+        }
+    }
+
     @PutMapping
     @Transactional
     public void atualizar(@RequestBody @Valid DadosAtualizarPaciente dados_att) {
         var paciente = repository.getReferenceById(dados_att.id());
         paciente.atualizarInformacoes(dados_att);
-
     }
 
     @DeleteMapping("/{id}")
@@ -53,5 +67,4 @@ public class PacienteController {
         var paciente = repository.getReferenceById(id);
         paciente.excluir();
     }
-
 }

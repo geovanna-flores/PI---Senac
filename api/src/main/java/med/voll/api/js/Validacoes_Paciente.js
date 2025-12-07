@@ -1,40 +1,65 @@
+
+
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('formCadastroPaciente');
     const feedback = document.getElementById('feedback');
-    
-    function showFeedback(message, type) {
-        feedback.textContent = message;
-        feedback.className = `feedback-message ${type}`;
-    }
 
-    if (form) {
-        form.addEventListener('submit', function(event) {
-            event.preventDefault(); // Impede o envio padrão
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
 
-            const cpf = document.getElementById('cpf').value.trim();
-            const cep = document.getElementById('cep').value.trim();
-            const uf = document.getElementById('uf').value.trim();
 
-            // 1. Validação do CPF (11 dígitos)
-            if (!/^\d{11}$/.test(cpf)) {
-                showFeedback('Erro: O CPF deve conter exatamente 11 dígitos numéricos.', 'error');
-                return;
+        const dados = {
+            nome: document.getElementById('nome').value,
+            email: document.getElementById('email').value,
+            telefone: document.getElementById('telefone').value,
+            cpf: document.getElementById('cpf').value,
+            endereco: {
+                logradouro: document.getElementById('logradouro').value,
+                cep: document.getElementById('cep').value,
+                bairro: document.getElementById('bairro').value,
+                cidade: document.getElementById('cidade').value,
+                uf: document.getElementById('uf').value,
+                numero: document.getElementById('numero').value,
+                complemento: document.getElementById('complemento').value 
             }
-            
-            // 2. Validação do CEP (8 dígitos)
-            if (!/^\d{8}$/.test(cep)) {
-                showFeedback('Erro: O CEP deve conter exatamente 8 dígitos numéricos.', 'error');
-                return;
-            }
-            
-            // 3. Validação do UF (2 letras)
-            if (!/^[A-Za-z]{2}$/.test(uf)) {
-                showFeedback('Erro: A UF deve conter exatamente 2 letras.', 'error');
-                return;
-            }
+        };
 
-            // Se todas as validações passarem
-            showFeedback('Sucesso! Dados validados localmente. Pronto para enviar à API.', 'success');
+        fetch('http://localhost:8080/pacientes', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(dados)
+        })
+        .then(response => {
+            if (response.ok) {
+
+                feedback.textContent = 'Paciente cadastrado com sucesso!';
+                feedback.style.color = 'green';
+                form.reset(); 
+                setTimeout(() => {
+                    window.location.href = 'Listagem_Paciente.html';
+                }, 1500); 
+
+            } else {
+                response.json().then(errorData => {
+                    let errorMessage = 'Erro ao cadastrar paciente.';
+                    if (errorData.errors) {
+                        errorMessage += '\nDetalhes: ' + errorData.errors.map(err => `${err.field}: ${err.message}`).join(', ');
+                    }
+                    feedback.textContent = errorMessage;
+                    feedback.style.color = 'red';
+                    console.error('Erro detalhado:', errorData);
+                }).catch(() => {
+                    feedback.textContent = `Erro ${response.status}: Falha na comunicação com a API.`;
+                    feedback.style.color = 'red';
+                });
+            }
+        })
+        .catch(error => {
+            feedback.textContent = 'Erro de conexão com o servidor.';
+            feedback.style.color = 'red';
+            console.error('Erro de rede:', error);
         });
-    }
+    });
 });

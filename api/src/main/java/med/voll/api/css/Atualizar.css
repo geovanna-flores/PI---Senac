@@ -1,4 +1,4 @@
-/* Estilo geral, similar ao Cadastro, mas com foco na atualização */
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f0f2f5;
@@ -10,10 +10,9 @@ body {
     align-items: center;
 }
 
-/* Cor de destaque para o cabeçalho (diferente do verde do Cadastro) */
 header {
-    background-color: #ffc107; /* Amarelo/Laranja para Ações de Edição */
-    color: #333; /* Texto escuro */
+    background-color: #ffc107; 
+    color: #333; 
     width: 100%;
     padding: 20px 0;
     text-align: center;
@@ -37,7 +36,6 @@ h2 {
     margin-top: 0;
 }
 
-/* Estilo do Formulário */
 form {
     display: flex;
     flex-direction: column;
@@ -76,17 +74,13 @@ select {
     box-sizing: border-box;
 }
 
-/* ------------------------------------------- */
-/* ESTILO ESSENCIAL PARA A PÁGINA DE ATUALIZAÇÃO */
-/* ------------------------------------------- */
 input[disabled] {
-    background-color: #e9ecef; /* Fundo cinza claro */
-    color: #6c757d; /* Texto cinza escuro */
+    background-color: #e9ecef; 
+    color: #6c757d; 
     cursor: not-allowed;
-    border: 1px dashed #adb5bd; /* Borda tracejada para indicar que é fixo */
+    border: 1px dashed #adb5bd; 
     font-style: italic;
 }
-/* ------------------------------------------- */
 
 button[type="submit"] {
     background-color: #ffc107;
@@ -100,13 +94,12 @@ button[type="submit"] {
     margin-top: 10px;
 }
 
-/* Estilo para o Botão de Voltar/Cancelar */
 .btn-voltar {
     display: block;
     text-align: center;
     padding: 10px;
     margin-top: 15px;
-    background-color: #6c757d; /* Cinza para Ação Secundária */
+    background-color: #6c757d; 
     color: white;
     text-decoration: none;
     border-radius: 4px;

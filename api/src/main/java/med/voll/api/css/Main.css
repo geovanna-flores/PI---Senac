@@ -60,7 +60,6 @@ h2 {
     transition: background-color 0.3s;
 }
 
-/* Estilos de Cores para Botões */
 .btn-cadastro { background-color: #28a745; }
 .btn-cadastro:hover { background-color: #218838; }
 

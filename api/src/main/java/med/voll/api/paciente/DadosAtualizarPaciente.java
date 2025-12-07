@@ -8,7 +8,8 @@ public record DadosAtualizarPaciente(
     Long id, 
     
     String nome, 
-    String email, 
+    String telefone, // Adicionado Telefone
+    // Email foi removido, pois não pode ser alterado.
     DadosEndereco endereco) {
 
 }

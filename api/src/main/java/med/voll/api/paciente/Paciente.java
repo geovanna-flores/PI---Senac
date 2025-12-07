@@ -23,13 +23,14 @@ public class Paciente {
     private String email;
     private String telefone;
     private String cpf;
-
+    private boolean ativo;
     @Embedded
     private Endereco endereco;
 
-    private boolean ativo;
+    
 
     public Paciente(DadosCadastroPaciente dados) {
+        this.ativo = true;
         this.nome = dados.nome();
         this.email = dados.email();
         this.telefone = dados.telefone();
@@ -38,18 +39,17 @@ public class Paciente {
     }
 
     public void atualizarInformacoes(DadosAtualizarPaciente dados_att) {
-        
-        if(dados_att.nome() != null) {
+        if (dados_att.nome() != null) {
             this.nome = dados_att.nome();
         }
-
-        if(dados_att.email() != null) {
-            this.email = dados_att.email();
+        if (dados_att.telefone() != null) { // CRÍTICO: Atualizar o telefone
+            this.telefone = dados_att.telefone();
         }
-
-        if(dados_att.endereco() != null) {
-            this.endereco.atualizarInformacoes(dados_att.endereco());
+        // Se a regra for permitir alterar Endereço (embora não esteja no seu Front-end)
+        if (dados_att.endereco() != null) {
+             this.endereco.atualizarInformacoes(dados_att.endereco());
         }
+        // Email e CPF não são atualizados, o que está correto.
     }
 
     public void excluir() {
